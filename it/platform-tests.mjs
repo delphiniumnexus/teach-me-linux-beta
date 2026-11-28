@@ -1,0 +1,20 @@
+import {readFileSync} from "node:fs";
+const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+const home=read("index.html"),linux=read("linux.html"),it=read("it/index.html"),app=read("it/app.js"),sw=read("sw.js"),manifest=JSON.parse(read("manifest.webmanifest"));
+let checks=0;
+const assert=(x,m)=>{checks++;if(!x)throw Error(m)};
+assert(home.includes("Teach Me IT")&&home.includes('href="./it/index.html"'),"IT category link");
+assert((home.match(/class="soon"/g)||[]).length===6,"Six upcoming categories");
+assert(!home.match(/href="[^"]*linux\.html/),"Linux not top-level link");
+assert(it.includes('href="../index.html">← All learning categories'),"IT parent link");
+assert(app.includes('card("Teach Me Linux"')&&app.includes('d==="Computer Technology"?card'),"Linux nested under Computer Technology");
+assert(app.includes('href="../linux.html"'),"Linux subject route");
+assert(linux.includes('href="./it/index.html">Information Technology')&&linux.includes('href="./index.html">Teach Me'),"Linux breadcrumbs");
+assert(linux.includes("teachMeLinux_instructor_course_v1")&&app.includes("teachMeIT_v1"),"Separate original progress keys");
+const homeScript=home.match(/<script>([^]*?)<\/script>/)[1];
+for(const [search,hash,want] of [["","",null],["?lesson=0","","./linux.html?lesson=0"],["?lesson=21","","./linux.html?lesson=21"],["?lesson=22","",null],["?scenario=opening","","./linux.html?scenario=opening"],["?scenario=ssh-workshop","","./linux.html?scenario=ssh-workshop"],["?campaign=1","",null]]){let redirect=null;new Function("URLSearchParams","location",homeScript)(URLSearchParams,{search,hash,replace(v){redirect=v}});assert(redirect===want,"Legacy route "+search)}
+assert(manifest.id==="./"&&manifest.scope==="./"&&manifest.start_url==="./"&&manifest.short_name==="Teach Me","Stable installed app identity");
+assert(manifest.icons.some(i=>i.src==="./icons/teach-me.svg"),"Brand icon");
+assert(sw.includes("'./linux.html'"),"Linux cached");
+assert(linux.includes("The SSH workplace workshop is not included in this repository version"),"Missing hosted-only workshop is disclosed");
+console.log(JSON.stringify({platformChecks:checks},null,2));
