@@ -1,20 +1,26 @@
 {
   "id": "./",
-  "name": "Teach Me Linux — Ubuntu Learning Lab",
-  "short_name": "Teach Me Linux",
-  "description": "Guided Ubuntu Linux lessons, hands-on scripting and realistic workplace simulations.",
+  "name": "Teach Me — Practical Learning Platform",
+  "short_name": "Teach Me",
+  "description": "Explore information technology and future fields of study through guided lessons, practice and applied learning.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#090f19",
-  "theme_color": "#101522",
+  "background_color": "#f7f7f2",
+  "theme_color": "#173b3a",
   "lang": "en-US",
   "categories": [
     "education",
     "productivity"
   ],
   "icons": [
+    {
+      "src": "./icons/teach-me.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
     {
       "src": "./icons/icon-192.png",
       "type": "image/png",
