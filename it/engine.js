@@ -19,6 +19,6 @@ export function subnet(ip,prefix){if(typeof ip!=="string"||!Number.isInteger(pre
 
 export function filterRows(rows,min){if(!Number.isFinite(min))throw Error("Enter a finite amount.");return rows.filter(r=>r.amount>=min).map(r=>r.id).sort((a,b)=>a-b);}
 
-export function traceSum(values){if(values.some(x=>!Number.isFinite(x)))throw Error("Enter finite numbers.");let total=0;return values.map(x=>total+=x);}
+export function traceSum(values){if(values.some(x=>!Number.isFinite(x)))throw Error("Enter finite numbers.");let total=0;return values.map(x=>{total+=x;if(!Number.isFinite(total))throw Error("The running total exceeds the numeric range.");return total;});}
 
 export function metric(tp,fp,fn){if([tp,fp,fn].some(v=>!Number.isInteger(v)||v<0))throw Error("Use nonnegative integer counts.");return {precision:tp+fp?100*tp/(tp+fp):null,recall:tp+fn?100*tp/(tp+fn):null};}
