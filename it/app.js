@@ -135,6 +135,7 @@ function render(){
  if(bind)bind();
  status.textContent=storeOK?"Progress stays on this device.":"Local storage unavailable; progress may be lost when you leave.";
 }
+document.querySelector(".skip")?.addEventListener("click",event=>{event.preventDefault();root.focus();});
 window.addEventListener("hashchange",()=>{render();root.focus({preventScroll:true});window.scrollTo(0,0);});
 render();
 }
