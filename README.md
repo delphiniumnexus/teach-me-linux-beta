@@ -20,3 +20,36 @@ After Sites publishing, verify `index.html`, `manifest.webmanifest`, `sw.js`, an
 ## Limits
 
 This is a **teaching simulator**, not a Linux virtual machine or production server. It changes no real files, accounts, services or packages. Lesson progress lives only in the local browser; clearing site data may erase it. Offline caching depends on browser support and a successful first connection.
+
+## Teach Me IT expansion
+
+The universal Information Technology section is at `it/index.html`. The existing Linux entry point, lesson IDs, simulator and progress storage are retained. Its only HTML integration change is an IT navigation link.
+
+### Included
+
+- Six departments, 18 learning tracks, 54 authored introductory/practitioner lessons, 108 guided/exit questions and 108 independent proof fields.
+- Five gated lesson stages: predict and learn, worked example, guided practice, independent proof, exit quiz.
+- Four computational labs (IPv4 subnetting, relational row filtering, running totals, classification metrics).
+- Six fictional workplace assignments and nine recommended career paths.
+- Device-local progress, retakes, a separate Skill Passport and JSON export.
+- Responsive navigation and a service worker that caches both sections separately.
+
+All public educational content is original and organized by transferable competencies, not a particular school's curriculum or course codes.
+
+### Run and test
+
+Serve the repository root over HTTP(S), without a build step. Open `/it/index.html` (or the equivalent hosted subdirectory). Do not open ES modules through a file:// URL.
+
+With Node.js 20+ installed, from the repository root run:
+```sh
+cd it
+npm test
+```
+
+The verification performed on the fetched branch source comprises 1,259 curriculum/engine assertions, 116 application harness assertions, and eight service-worker routing assertions using fixture APIs. The test suite is dependency-free. These are source-level checks, not evidence of physical-device browser rendering or a deployed service worker.
+
+### Boundaries and remaining launch checks
+
+- This initial curriculum uses structured answer checks, code-tracing exercises, and actual bounded browser computations. It does not execute arbitrary learner code, run Java or Python compilers, connect to live databases, configure network equipment, or provide real OS virtual machines.
+- Workplace assignments are fictional case assessments. Browser-local results are not tamper-resistant or accredited credentials. An adaptive AI instructor, real isolated execution environments and advanced curricula remain future development.
+- Before publishing through Sites, verify direct navigation, ES module MIME types, all asset paths, both desktop and mobile layouts, quiz and assessment flows, local progress retention, and offline behavior with fresh and existing Linux service workers. Confirm the original Linux course and its saved data remain accessible. Keep deployment on the existing authorized hosting destination.
