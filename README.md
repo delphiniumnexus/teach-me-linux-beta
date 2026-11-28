@@ -1,6 +1,6 @@
-# Teach Me Linux — Ubuntu Edition
+# Teach Me — Practical Learning Platform
 
-An instructor-led, installable Ubuntu learning web app. No backend, no third-party database, and no real system commands run.
+An installable learning platform with Information Technology as its first available category. Other fields are clearly marked coming soon. The Linux course is part of IT. No backend, third-party database or real system commands run.
 
 ## Features
 - 22 interactive Ubuntu lessons with predict/learn/practice/prove/review flow
@@ -13,7 +13,7 @@ An instructor-led, installable Ubuntu learning web app. No backend, no third-par
 
 Use **Sites** as the website publishing destination, with this GitHub repository as the source of truth. This repository contains only the static website; publishing it on another host is not needed or intended.
 
-The site entry point is `index.html`. Serve the repository root over HTTPS, preserving `manifest.webmanifest`, `sw.js` and the `icons/` directory. The app uses relative asset paths and supports being hosted at a subdirectory. No build command is required.
+The site entry point is `index.html`. Serve the repository root over HTTPS, preserving `linux.html`, the entire `it/` directory, `manifest.webmanifest`, `sw.js` and the `icons/` directory. The app uses relative asset paths and supports being hosted at a subdirectory. No build command is required.
 
 After Sites publishing, verify `index.html`, `manifest.webmanifest`, `sw.js`, and images load under the published URL; verify the live page on mobile. Then in Safari on iPhone choose Share → Add to Home Screen → Open as Web App (when offered) → Add.
 
@@ -23,7 +23,7 @@ This is a **teaching simulator**, not a Linux virtual machine or production serv
 
 ## Teach Me IT expansion
 
-The universal Information Technology section is at `it/index.html`. The existing Linux entry point, lesson IDs, simulator and progress storage are retained. Its only HTML integration change is an IT navigation link.
+The platform homepage is at `index.html`, IT is at `it/index.html`, and the original Linux course is at `linux.html`. Existing root links with a valid `lesson` or `scenario` parameter redirect to Linux, which selects the requested lesson or case. The Linux simulator and local progress storage are preserved; IT navigation returns to the platform homepage.
 
 ### Included
 
@@ -46,10 +46,16 @@ cd it
 npm test
 ```
 
-The verification performed on the fetched branch source comprises 1,259 curriculum/engine assertions, 116 application harness assertions, and eight service-worker routing assertions using fixture APIs. The test suite is dependency-free. These are source-level checks, not evidence of physical-device browser rendering or a deployed service worker.
+The original IT release verification on the fetched branch source comprised 1,259 curriculum/engine assertions, 116 application harness assertions, and eight service-worker routing assertions using fixture APIs. The test suite is dependency-free. These are source-level checks, not evidence of physical-device browser rendering or a deployed service worker.
 
 ### Boundaries and remaining launch checks
 
 - This initial curriculum uses structured answer checks, code-tracing exercises, and actual bounded browser computations. It does not execute arbitrary learner code, run Java or Python compilers, connect to live databases, configure network equipment, or provide real OS virtual machines.
 - Workplace assignments are fictional case assessments. Browser-local results are not tamper-resistant or accredited credentials. An adaptive AI instructor, real isolated execution environments and advanced curricula remain future development.
 - Before publishing through Sites, verify direct navigation, ES module MIME types, all asset paths, both desktop and mobile layouts, quiz and assessment flows, local progress retention, and offline behavior with fresh and existing Linux service workers. Confirm the original Linux course and its saved data remain accessible. Keep deployment on the existing authorized hosting destination.
+
+## Platform homepage refresh
+
+The landing page now uses a field-neutral Teach Me identity and a featured IT category. Business, Science, Engineering, Mathematics, Creative Arts and Languages are informational coming-soon cards, not active courses. The new brand mark is an SVG; the previous PNG icons remain as installation fallbacks. The manifest retains its original ID and scope so existing installed applications and local storage are not intentionally reset. The updated service worker caches the three entry points separately. Test legacy `?lesson=0`, `?scenario=opening`, root navigation, IT subjects and Linux return navigation on the actual Sites deployment before claiming release verification.
+
+**Hosted/source discrepancy:** the connected hosted Linux curriculum lists an `ssh-workshop` scenario, but the GitHub baseline contains only `opening`, `startup` and `staffing`. The old workshop URL still routes into Linux and displays an explicit notice with an SSH fundamentals lesson link. Reconcile the live workshop implementation into the repository before republishing the existing hosted site, to avoid losing hosted-only material. No lesson or scenario in the repository baseline was removed.

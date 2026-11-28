@@ -45,9 +45,11 @@ async function testServiceWorker(source,URLClass){
  const caches={open:async key=>{opened.push(key);return cache},keys:async()=>["teach-me-linux-static-v3","other"],delete:async()=>true};
  const offline=async()=>{throw Error("offline")};
  new Function("self","caches","fetch","URL","Response",source)(self,caches,offline,URLClass,{error:()=>({error:true})});
- let p;events.install({waitUntil(v){p=v}});await p;assert(cacheKeys.includes("./it/index.html")&&cacheKeys.includes("./index.html")&&cacheKeys.includes("./it/app.js"),"Both routes and assets precached");assert(opened[0]==="teach-me-linux-static-v4","Cache version");
+ let p;events.install({waitUntil(v){p=v}});await p;assert(cacheKeys.includes("./it/index.html")&&cacheKeys.includes("./index.html")&&cacheKeys.includes("./linux.html")&&cacheKeys.includes("./icons/teach-me.svg")&&cacheKeys.includes("./it/app.js"),"Both routes and assets precached");assert(opened[0]==="teach-me-linux-static-v5","Cache version");
  async function request(path,mode="navigate",method="GET"){let resp;events.fetch({request:{url:"https://example.test/teach/"+path,method,mode},respondWith(v){resp=v}});return resp?await resp:null;}
- assert((await request("?lesson=2")).matched==="https://example.test/teach/index.html","Linux offline query route");
+ assert((await request("?lesson=2")).matched==="https://example.test/teach/index.html","Legacy Linux link loads platform redirect offline");
+ assert((await request("linux.html?lesson=2")).matched==="https://example.test/teach/linux.html","Linux offline lesson route");
+ assert((await request("linux.html?scenario=opening")).matched==="https://example.test/teach/linux.html","Linux offline scenario route");
  assert((await request("it/index.html")).matched==="https://example.test/teach/it/index.html","IT offline route");
  assert((await request("it/")).matched==="https://example.test/teach/it/index.html","IT directory route");
  assert(await request("other.html")===null,"Unknown navigation not redirected");
