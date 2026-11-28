@@ -955,6 +955,14 @@ const requestedScenario = deepLink.get('scenario');
 const requestedLesson = deepLink.get('lesson');
 if (requestedScenario && scenarioCatalog.some(s=>s.id===requestedScenario)) selectScenario(requestedScenario);
 else if (requestedLesson!==null && /^\d{1,2}$/.test(requestedLesson) && Number(requestedLesson)<lessons.length) selectLesson(Number(requestedLesson));
+else if (requestedScenario==='ssh-workshop') {
+  const note=document.createElement('aside');
+  note.setAttribute('role','status');
+  note.style.cssText='max-width:1360px;margin:12px auto;padding:12px 30px;color:#f6c39b';
+  note.append('The SSH workplace workshop is not included in this repository version. The SSH fundamentals lesson is available. ');
+  const link=document.createElement('a');link.href='./linux.html?lesson=18';link.textContent='Open SSH connection basics';note.append(link);
+  document.getElementById('app').before(note);
+}
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(err => console.warn('Offline app registration unavailable:',err)));
 }
